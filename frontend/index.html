@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>513Travel Premium Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="shell">
+
+  <div class="hero">
+    <div class="eyebrow">513TRAVEL PREMIUM STUDIO</div>
+    <h1>Luxury Caption Engine for Cinematic Africa</h1>
+    <p class="subtext">
+      Generate premium hooks, captions, hashtags and CTAs for your brands.
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>Create Content</h2>
+
+      <label>Prompt</label>
+      <textarea id="prompt" placeholder="Describe your content idea... or leave blank and generate from image only"></textarea>
+
+      <div class="row">
+        <div>
+          <label>Platform</label>
+          <select id="platform">
+            <option>Instagram</option>
+            <option>Threads</option>
+            <option>TikTok</option>
+            <option>X</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Brand</label>
+          <select id="brand">
+            <option>513Travel</option>
+            <option>513 Studios Africa</option>
+            <option>513 Technology</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Tone</label>
+          <select id="tone">
+            <option>Luxury</option>
+            <option>Cinematic</option>
+            <option>Minimal</option>
+            <option>Premium</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Location</label>
+          <input id="location" value="Namibia" />
+        </div>
+      </div>
+
+      <label class="checkline">
+        <input type="checkbox" id="short_caption" />
+        Short caption mode
+      </label>
+
+      <label>Upload Image</label>
+      <div id="dropZone" class="drop-zone">
+        <input type="file" id="image" accept="image/*" hidden />
+        <div class="drop-zone-inner">
+          <div class="drop-title">Drag & drop image here</div>
+          <div class="drop-subtitle">or click to upload</div>
+        </div>
+      </div>
+
+      <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+        <img id="imagePreview" class="image-preview" alt="Preview" />
+        <div class="image-preview-actions">
+          <button class="small-btn" type="button" onclick="removeImage()">Remove Image</button>
+        </div>
+      </div>
+
+      <div class="action-stack">
+        <button class="primary" onclick="generateContent()">
+          Generate Premium Output
+        </button>
+
+        <button class="secondary" onclick="generateFromImageOnly()">
+          Generate From Image Only
+        </button>
+
+        <button class="secondary" onclick="copyAll()">
+          Copy All
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="output-header">
+        <h2>Generated Output</h2>
+        <span id="status">Ready</span>
+      </div>
+
+      <div id="results">
+        <div class="empty">
+          Your generated content will appear here.
+        </div>
+      </div>
+
+      <div class="history-wrap">
+        <h3>History</h3>
+        <div id="historyList"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
